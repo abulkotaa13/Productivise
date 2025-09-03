@@ -1,0 +1,146 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    color: #f5f5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1 {
+    background: linear-gradient(to bottom, #000, #1f1f1f, #000);
+    padding: 20px;
+    text-align: center;
+    font-size: 3em;
+    border-bottom: 2px solid #fff;
+}
+
+section {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    flex-direction: column;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 2px solid #fff;
+}
+
+.tasks,
+.pomodoro,
+.learn,
+.challenge {
+    padding: 20px;
+    min-height: 70vh;
+    border-right: 2px solid #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.learn {
+    border-right: none;
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    padding: 10px;
+    width: 100%;
+    background-color: #1f1f1f;
+    border: 1px solid #f5f5f5;
+    color: #f5f5f5;
+    border-radius: 4px;
+}
+
+#todo-form {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+#todo-list {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+#todo-list li {
+    padding: 10px;
+    border-bottom: 1px solid #f5f5f5;
+    width: 100%;
+}
+
+p{
+    font-size: 2.5em;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+#timer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    max-width: 300px;
+    margin: 40px auto;
+    color: #f5f5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#timer-display {
+    font-size: 64px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #ffffff;
+    letter-spacing: 2px;
+    transition: all 0.3s ease-in-out;
+}
+
+#timer-button {
+    padding: 10px 20px;
+    font-size: 18px;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    color: #000000;
+    cursor: pointer;
+}
+
+.challenge {
+    border-top: 2px solid #fff;
+    border-right: none;
+    min-height: 30vh;
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .tasks,
+    .pomodoro,
+    .learn {
+        border-right: none;
+        border-bottom: 2px solid #fff;
+    }
+}

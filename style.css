@@ -1,0 +1,122 @@
+*{
+    background-color: #000000;
+    color: #f5f5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.zoom-title {
+    display: inline-block;
+    font-size: 3em;
+    font-weight: bold;
+    color: #f5f5f5;
+    position: relative;
+    text-shadow: 0 0 7px #f5f5f5;
+    /* Zoom-in animation */
+    transform: scale(0) translateY(-200px);
+    opacity: 0;
+    animation: zoomIn 1s ease-out forwards;
+}
+
+@keyframes zoomIn {
+    0% {
+        transform: scale(0) translateY(-200px);
+        opacity: 0;
+    }
+    80% {
+        transform: scale(1.05) translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 2;
+    }
+}
+
+/* Underline animation using ::after */
+.zoom-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: #f5f5f5;
+    animation: underlineGrow 1s ease-out forwards;
+    animation-delay: 1s; /* start after zoom finishes */
+}
+
+@keyframes underlineGrow {
+    to {
+        width: 100%;
+    }
+}
+
+
+
+
+/* ------- NAVIGATION ------- */
+nav {
+    background: linear-gradient(to bottom, #000, #1f1f1f, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Base link style with underline effect */
+nav a {
+    position: relative;
+    color: #f5f5f5;
+    text-decoration: none;
+    font-size: 1.1em;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: color 0.3s ease;
+    background: transparent;
+}
+
+/* Add the visible underline */
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+    width: 100%;
+    height: 2px;
+    background-color: #f5f5f5;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+/* On hover: slide the underline out from left */
+nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: right;
+}
+
+nav a:hover {
+    color: #ccc;
+}
+
+section{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 80vh;
+}
+
+h1{
+    font-size: 1.7em;
+    text-align: center;
+    line-height: 3em;
+}
+
+span{
+    font-size: 3em;
+}
